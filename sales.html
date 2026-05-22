@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        .head {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 45px;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #ff4d6d, #ff758f, #ff9e00, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            font-family: cursive;
+            font-weight: bold;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav a {
+            color: black;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        .icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .icons div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .icons i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        #menu-toggle {
+            display: none;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+        }
+
+        .hero-left {
+            width: 50%;
+            background: #111;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 80px;
+        }
+
+        .hero-left h1 {
+            font-size: 90px;
+            line-height: 95px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, white, #ff3e6c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-left p {
+            font-size: 20px;
+            color: #d1d1d1;
+            margin-bottom: 30px;
+            line-height: 32px;
+        }
+
+        .hero-left button {
+            width: 220px;
+            padding: 16px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.4s;
+            border-radius: 40px;
+        }
+
+        .hero-left button:hover {
+            background: #ff3e6c;
+            color: white;
+        }
+
+        .hero-right {
+            width: 50%;
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* MARQUEE */
+        .marquee {
+            background: black;
+            overflow: hidden;
+            padding: 18px 0;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 18s linear infinite;
+        }
+
+        .marquee-track h1 {
+            color: white;
+            font-size: 28px;
+            margin-right: 60px;
+            font-weight: 500;
+        }
+
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* SECTION TITLE */
+        .title {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 60px;
+            color: #111;
+        }
+
+        /* TRENDING DEALS */
+        .scroll-section {
+            padding: 100px 50px;
+            background: white;
+        }
+
+        .scroll-container {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+        }
+
+        .deal-box {
+            min-width: 380px;
+            height: 500px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .deal-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .deal-box:hover img {
+            transform: scale(1.1);
+        }
+
+        .content {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+            z-index: 10;
+        }
+
+        .content h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            font-size: 20px;
+        }
+
+        .deal-hover {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .deal-box:hover .deal-hover {
+            opacity: 1;
+        }
+
+        .deal-hover button {
+            padding: 14px 30px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 40px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #ff3e6c;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* EDITORIAL */
+        .editorial {
+            padding: 100px 50px;
+            background: #efefef;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .editorial-left {
+            position: relative;
+            height: 700px;
+        }
+
+        .editorial-left img,
+        .small-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .editorial-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .small-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .editorial-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+        }
+
+        .editorial-text h2 {
+            font-size: 35px;
+        }
+
+        /* FINAL SECTION */
+        .final-banner {
+            width: 100%;
+            height: 60vh;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .final-banner h1 {
+            font-size: 70px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, white, #ff3e6c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .final-banner p {
+            font-size: 22px;
+            color: #d1d1d1;
+            margin-bottom: 30px;
+        }
+
+        .final-banner button {
+            padding: 15px 40px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 40px;
+            transition: 0.4s;
+        }
+
+        .final-banner button:hover {
+            background: #ff3e6c;
+            color: white;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            margin-top: 50px;
+            padding: 50px 80px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-logo h1 {
+            font-size: 42px;
+            font-family: cursive;
+            font-weight: bold;
+            color: white;
+        }
+
+        .footer-logo p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons i {
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid gray;
+            padding-top: 20px;
+            color: #ccc;
+        }
+
+        /* LAPTOP */
+        @media (max-width: 1200px) {
+
+            .hero-left {
+                padding: 0 50px;
+            }
+
+            .hero-left h1 {
+                font-size: 70px;
+                line-height: 75px;
+            }
+
+            .deal-box {
+                min-width: 320px;
+                height: 450px;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* TABLET */
+        @media (max-width: 992px) {
+
+            .header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px 20px;
+            }
+
+            .hero {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .hero-left,
+            .hero-right {
+                width: 100%;
+            }
+
+            .hero-left {
+                padding: 60px 30px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .hero-left h1 {
+                font-size: 60px;
+                line-height: 65px;
+            }
+
+            .hero-right img {
+                height: 500px;
+            }
+
+            .editorial {
+                grid-template-columns: 1fr;
+            }
+
+            .editorial-left {
+                height: 500px;
+            }
+
+            .small-box {
+                height: 300px;
+            }
+
+            .final-banner h1 {
+                font-size: 55px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+            }
+
+            #menu-toggle:checked~.nav {
+                display: flex;
+            }
+
+            .icons {
+                display: none;
+            }
+
+            .nav input {
+                width: 100%;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-left {
+                padding: 50px 20px;
+            }
+
+            .hero-left h1 {
+                font-size: 45px;
+                line-height: 50px;
+            }
+
+            .hero-left p {
+                font-size: 17px;
+                line-height: 28px;
+            }
+
+            .hero-left button {
+                width: 180px;
+                padding: 14px;
+            }
+
+            .hero-right img {
+                height: 350px;
+            }
+
+            .marquee-track h1 {
+                font-size: 20px;
+                margin-right: 30px;
+            }
+
+            .scroll-section,
+            .editorial,
+            footer {
+                padding: 60px 20px;
+            }
+
+            .title {
+                font-size: 35px;
+            }
+
+            .deal-box {
+                min-width: 280px;
+                height: 380px;
+            }
+
+            .content h2 {
+                font-size: 28px;
+            }
+
+            .content p {
+                font-size: 16px;
+            }
+
+            .editorial-left {
+                height: 400px;
+            }
+
+            .small-box {
+                height: 250px;
+            }
+
+            .editorial-text h2 {
+                font-size: 26px;
+            }
+
+            .final-banner {
+                height: auto;
+                padding: 60px 20px;
+            } 
+
+            .final-banner h1 {
+                font-size: 42px;
+            }
+
+            .final-banner p {
+                font-size: 18px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <div class="head">
+            <h1>FREE SHIPPING ABOVE ₹999</h1>
+        </div>
+        <div class="header">
+            <div>
+                <h1>N&R</h1>
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+            <div class="nav">
+                <a href="home.html">HOME</a>
+                <a href="women.html">WOMEN</a>
+                <a href="men.html">MEN</a>
+                <a href="kids.html">KIDS</a>
+                <a href="sales.html">SALES</a>
+                <input type="text" placeholder="search for products,brands and more">
+            </div>
+            <div class="icons">
+                <div>
+                    <i class="fa-regular fa-user"></i>
+                    <a href="#">Profile</a>
+                </div>
+                <div>
+                    <i class="fa-regular fa-heart"></i>
+                    <a href="#">whislist</a>
+                </div>
+                <div>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <a href="#">bag</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-left">
+            <h1>END OF SEASON SALE</h1>
+            <p>
+                Discover premium fashion collections with exclusive offers
+                curated for modern streetwear lovers.
+            </p>
+            <button>SHOP NOW</button>
+        </div>
+        <div class="hero-right">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop"
+                alt="">
+        </div>
+    </section>
+    <section class="marquee">
+        <div class="marquee-track">
+            <h1>SALE 2026 ✦ STREETWEAR ✦ NEW DROP ✦ LIMITED OFFER ✦</h1>
+            <h1>SALE 2026 ✦ STREETWEAR ✦ NEW DROP ✦ LIMITED OFFER ✦</h1>
+        </div>
+    </section>
+    <section class="scroll-section">
+        <h1 class="title">Trending Deals</h1>
+        <div class="scroll-container">
+            <div class="deal-box">
+                <div class="badge">50% OFF</div>
+                <img src="https://mylittlelambs.in/cdn/shop/files/nVg5VO07v7.jpg?v=1695458088" alt="">
+                <div class="content">
+                    <h2>Oversized</h2>
+                    <p>Street Collection</p>
+                </div>
+                <div class="deal-hover">
+                    <button>Shop Now</button>
+                </div>
+            </div>
+            <div class="deal-box">
+                <div class="badge">NEW</div>
+                <img src="https://i.pinimg.com/736x/82/99/2e/82992ec2238543c439e67eb7fed7c57b.jpg" alt="">
+                <div class="content">
+                    <h2>Urban Fits</h2>
+                    <p>Minimal Fashion</p>
+                </div>
+                <div class="deal-hover">
+                    <button>Shop Now</button>
+                </div>
+            </div>
+    </section>
+    <section class="editorial">
+        <div class="editorial-left">
+            <img src="https://www.shauryasanadhya.com/cdn/shop/articles/one.jpg?v=1577337592" alt="">
+            <div class="editorial-text">
+                <h2>Minimal Luxury</h2>
+            </div>
+        </div>
+        <div class="editorial-right">
+            <div class="small-box">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop"
+                    alt="">
+                <div class="editorial-text">
+                    <h2>Urban Mood</h2>
+                </div>
+            </div>
+            <div class="small-box">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop"
+                    alt="">
+                <div class="editorial-text">
+                    <h2>New Arrival</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="final-banner">
+        <h1>72 HOURS LEFT</h1>
+        <p>
+            Unlock exclusive fashion offers before the collection disappears.
+        </p>
+        <button>EXPLORE COLLECTION</button>
+    </section>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h1>N&R</h1>
+                <p>Fashion for Every Mood & Every Moment.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#">Women</a>
+                <a href="#">Men</a>
+                <a href="#">Kids</a>
+                <a href="#">Beauty</a>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Service</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Track Order</a>
+                <a href="#">Return Policy</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 N&R Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

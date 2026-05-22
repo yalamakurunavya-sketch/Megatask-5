@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        .head {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 8px;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 45px;
+            font-family: cursive;
+            font-weight: bold;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #ff4d6d, #ff758f, #ff9e00, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* MOBILE TOGGLE */
+        #menu-toggle {
+            display: none;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* NAVBAR */
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav a {
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #ff4d6d;
+        }
+
+        .nav input {
+            padding: 10px;
+            width: 250px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        /* ICONS */
+        .icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .icons div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .icons i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* HERO */
+        .hero {
+            height: 60vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 80px;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+            color: yellow;
+        }
+
+        .hero-content button {
+            padding: 15px 35px;
+            border: none;
+            background: #ff4d6d;
+            color: white;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero-content button:hover {
+            background: white;
+            color: black;
+        }
+
+        h2 {
+            padding: 20px;
+            margin-left: 40px;
+        }
+
+        /* BRANDS */
+        .brands {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+        }
+
+        .brand img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ICONIC */
+        .iconic {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        /* FASHION */
+        .fashion {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .Essentials {
+            text-align: center;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+
+        .Essentials img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .Essentials a {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .Essentials:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .card img {
+            width: 100%;
+            display: block;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .grids img {
+            width: 100%;
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: white;
+            margin-top: 50px;
+            padding: 50px 80px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-logo h1 {
+            font-size: 42px;
+            font-family: cursive;
+            font-weight: bold;
+            background: linear-gradient(to right, #ff4d6d, #ff758f, #ff9e00, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-logo p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons i {
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-icons i:hover {
+            color: gray;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid gray;
+            padding-top: 20px;
+            color: #ccc;
+        }
+
+        /* LAPTOP */
+        @media(max-width:1200px) {
+
+            .brands {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .fashion {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* TABLET */
+        @media(max-width:992px) {
+
+            .hero-content h2 {
+                font-size: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 35px;
+            }
+
+            .iconic {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .fashion {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+            }
+
+            #menu-toggle:checked~.nav {
+                display: flex;
+            }
+
+            .icons {
+                display: none;
+            }
+
+            .nav input {
+                width: 100%;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+
+            .hero-content {
+                left: 20px;
+            }
+
+            .hero-content h2 {
+                font-size: 28px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content button {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+
+            h2 {
+                margin-left: 10px;
+                font-size: 24px;
+            }
+
+            .brands {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .iconic {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .fashion {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .Essentials img {
+                height: 200px;
+            }
+
+            footer {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="head">
+            <h1>FREE SHIPPING ABOVE ₹999</h1>
+        </div>
+        <div class="header">
+            <div>
+                <h1>N&R</h1>
+            </div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+            <div class="nav">
+                <a href="home.html">HOME</a>
+                <a href="women.html">WOMEN</a>
+                <a href="men.html">MEN</a>
+                <a href="kids.html">KIDS</a>
+                <a href="sales.html">SALES</a>
+                <input type="text" placeholder="search for products,brands and more">
+            </div>
+            <div class="icons">
+                <div>
+                    <i class="fa-regular fa-user"></i>
+                    <a href="#">Profile</a>
+                </div>
+                <div>
+                    <i class="fa-regular fa-heart"></i>
+                    <a href="#">whislist</a>
+                </div>
+                <div>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <a href="#">bag</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-video">
+            <video src="Images/video.mp4" width="100%" autoplay muted loop playsinline></video>
+        </div>
+        <div class="hero-content">
+            <h2>KIDS COLLECTION</h2>
+            <p>Trendy • Comfortable • Colorful</p>
+            <h1>Starting From ₹399/-</h1>
+            <button>SHOP NOW</button>
+        </div>
+    </section>
+    <section>
+        <h2>FAVOURITE BRANDS</h2>
+        <div class="brands">
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image01.jpeg" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image02.jpeg.webp" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image03.webp" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image04.jpeg" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image05.webp" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image06.jpeg" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image07.jpeg" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image08.jpeg" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image09.webp" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image10.jpeg" alt=""></a>
+            </div>
+        </div>
+        </div>
+    </section>
+    <section>
+        <h2>ICONIC BRANDS</h2>
+        <div class="iconic">
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image11.jpeg" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image12.webp" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image13.webp" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image14.jpeg" alt=""></a>
+            </div>
+            <div class="brand">
+                <a href="shop.html#kids"><img src="Images/image15.webp" alt=""></a>
+            </div>
+        </div>
+    </section>
+    <section>
+        <h2>FASHION ESSENTIALS</h2>
+        <div class="fashion">
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image16.jpeg" alt=""></a>
+                <a href="shop.html#kids">+ PROTECTIVE MASKS</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image17.jpeg" alt=""></a>
+                <a href="shop.html#kids">+ BABY CARE</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image18.jpeg" alt=""></a>
+                <a href="shop.html#kids">+ SHORTS</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image19.jpeg" alt=""></a>
+                <a href="shop.html#kids">+ VALUE PACKS & SETS</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image20.webp" alt=""></a>
+                <a href="shop.html#kids">+ SLEEPWEAR</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image21.jpeg" alt=""></a>
+                <a href="shop.html#kids">+ ETHNIC WEAR</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image22.jpg" alt=""></a>
+                <a href="shop.html#kids">+ ONESIES</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image23.jpeg" alt=""></a>
+                <a href="shop.html#kids">+ FLIP-FLOP SANDALS</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image24.jpeg" alt=""></a>
+                <a href="shop.html#kids">+ DRESSES</a>
+            </div>
+            <div class="Essentials">
+                <a href="shop.html#kids"><img src="Images/image25.jpg" alt=""></a>
+                <a href="shop.html#kids">+ TSHIRTS AND TOPS</a>
+            </div>
+        </div>
+    </section>
+    <section>
+        <h2>THE KIDS SPACE</h2>
+        <div class="grid">
+            <div class="grids">
+                <a href="shop.html#kids"><img src="Images/image31.jpeg" alt=""></a>
+            </div>
+            <div class="grids">
+                <a href="shop.html#kids"><img src="Images/image32.jpeg" alt=""></a>
+            </div>
+        </div>
+    </section>
+    <section>
+        <h2>BUDGET BUY</h2>
+        <div class="cards">
+            <div class="card">
+                <a href="shop.html#kids"><img src="Images/image26.jpeg" alt=""></a>
+            </div>
+            <div class="card">
+                <a href="shop.html#kids"><img src="Images/image27.jpeg" alt=""></a>
+            </div>
+            <div class="card">
+                <a href="shop.html#kids"><img src="Images/image28.jpeg" alt=""></a>
+            </div>
+            <div class="card">
+                <a href="shop.html#kids"><img src="Images/image29.jpeg" alt=""></a>
+            </div>
+            <div class="card">
+                <a href="shop.html#kids"><img src="Images/image30.jpeg" alt=""></a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h1>N&R</h1>
+                <p>Fashion for Every Mood & Every Moment.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#">Women</a>
+                <a href="#">Men</a>
+                <a href="#">Kids</a>
+                <a href="#">Beauty</a>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Service</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Track Order</a>
+                <a href="#">Return Policy</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 N&R Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

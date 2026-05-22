@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /*header*/
+        .head {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 45px;
+            font-weight: 900;
+            font-family: "Times New Roman", serif;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #ff4d6d, #ff758f, #ff9e00, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-family: cursive;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        .icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .icons div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .icons i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        #women {
+            padding: 40px;
+        }
+
+        #women h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #men h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #kids h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #women-footwear h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #e63946;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .wishlist-btn,
+        .add-btn {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .wishlist-btn {
+            background: #fff;
+            color: red;
+            border: 2px solid red;
+        }
+
+        .wishlist-btn:hover {
+            background: red;
+            color: white;
+        }
+
+        .add-btn {
+            background: black;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #e63946;
+        }
+
+        /*footer*/
+        footer {
+            background: #111;
+            color: white;
+            margin-top: 50px;
+            padding: 50px 80px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+        }
+
+        .footer-logo h1 {
+            font-size: 45px;
+            font-weight: 900;
+            font-family: "Times New Roman", serif;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #ff4d6d, #ff758f, #ff9e00, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .footer-logo h1 {
+            font-size: 42px;
+            font-family: cursive;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .footer-logo p {
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #ccc;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons i {
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-icons i:hover {
+            color: gray;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid gray;
+            padding-top: 20px;
+            color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="head">
+            <h1>FREE SHIPPING ABOVE ₹999</h1>
+        </div>
+        <div class="header">
+            <div>
+                <h1>N&R</h1>
+            </div>
+            <div class="nav">
+                <a href="home.html">HOME</a>
+                <a href="women.html">WOMEN</a>
+                <a href="men.html">MEN</a>
+                <a href="kids.html">KIDS</a>
+                <a href="sales.html">SALES</a>
+                <input type="text" placeholder="search for products,brands and more">
+            </div>
+            <div class="icons">
+                <div>
+                    <i class="fa-regular fa-user"></i>
+                    <a href="#">Profile</a>
+                </div>
+                <div>
+                    <i class="fa-regular fa-heart"></i>
+                    <a href="#">whislist</a>
+                </div>
+                <div>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <a href="#">bag</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="women">
+        <h1>WOMEN'S COLLECTION</h1>
+        <div class="cards">
+            <div class="card">
+                <img src="https://byshree.com/cdn/shop/files/1_52489b4d-03c4-46d4-9c40-5bff722df317.jpg?v=1776755851&width=1600"
+                    alt="Floral Kurti">
+                <div class="card-info">
+                    <h3>Floral Kurti</h3>
+                    <p class="price">₹1499</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://byshree.com/cdn/shop/files/1_8ead8432-b5df-4fdd-becb-a1e615b1ce5e.jpg?v=1776749945&width=900"
+                    alt="Elegant Suit">
+                <div class="card-info">
+                    <h3>Elegant Suit</h3>
+                    <p class="price">₹1899</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://cf-images.ap-southeast-1.prod.boltdns.net/v1/jit/5745608584001/20f572cb-dea2-4308-8b3d-05bbdcc1ab6b/main/960x1280/7s210ms/match/image.jpg"
+                    alt="Designer Dress">
+                <div class="card-info">
+                    <h3>Designer Dress</h3>
+                    <p class="price">₹2199</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.meesho.com/images/products/677870951/crjb1_512.webp?width=512"
+                    alt="Casual Wear">
+                <div class="card-info">
+                    <h3>Casual Wear</h3>
+                    <p class="price">₹999</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://sheetalonlinefashion.in/cdn/shop/files/bxfwc_512.webp?v=1711562436" alt="Party Gown">
+                <div class="card-info">
+                    <h3>Party Gown</h3>
+                    <p class="price">₹2599</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://assets.panashindia.com/media/catalog/product/cache/1/small_image/500x700/db978388cfd007780066eaab38556cef/1/1/1186tb02-9326-b.jpg"
+                    alt="Traditional Saree">
+                <div class="card-info">
+                    <h3>Traditional Saree</h3>
+                    <p class="price">₹3299</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.swapnawedding.com/cdn/shop/files/PG.jpg?v=1752488892&width=1445"
+                    alt="Wedding Lehenga">
+                <div class="card-info">
+                    <h3>Wedding Lehenga</h3>
+                    <p class="price">₹4999</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.powersutra.co/cdn/shop/files/DSC04169_1.jpg?v=1768481203&width=3245"
+                    alt="Formal Blazer">
+                <div class="card-info">
+                    <h3>Formal Blazer</h3>
+                    <p class="price">₹2799</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.beatnik.in/cdn/shop/files/wsu2022002_navyblue-1_29cb5220-af5f-49b1-9867-89aec60d29e3.jpg?v=1756212186&width=3840"
+                    alt="Blue Ethnic Set">
+                <div class="card-info">
+                    <h3>Blue Ethnic Set</h3>
+                    <p class="price">₹1999</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section id="men">
+        <h1>MEN'S COLLECTION</h1>
+        <div class="cards">
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz775A7xMtjOoZDSapeXYYwqh4wH8aVYq1bQ&s">
+                <div class="card-info">
+                    <h3>Formal Wear</h3>
+                    <p class="price">₹2000</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://www.mydesignation.com/cdn/shop/files/lava-hoodie-hoodie-mydesignation-2443644.jpg?v=1764389591&width=750">
+                <div class="card-info">
+                    <h3>Hoodies</h3>
+                    <p class="price">₹2500</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://www.technosport.in/cdn/shop/files/OR81Black_1_f951dce3-37c8-431c-bfe7-3c23e6221216.jpg?v=1765952024">
+                <div class="card-info">
+                    <h3>Sports Hoodie</h3>
+                    <p class="price">₹1000</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://rukminim2.flixcart.com/image/1280/1280/xif0q/jean/j/d/n/28-sns-dl-men-baggy-277-dark-grey-denim-look-original-imahf426zadszdr8.jpeg?q=90">
+                <div class="card-info">
+                    <h3>Baggy Jeans</h3>
+                    <p class="price">₹2500</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://rukminim2.flixcart.com/image/480/640/xif0q/jean/7/b/6/30-pdmj-baggy-ice-1010-podge-original-imahc8hgk9nfu2fh.jpeg?q=90">
+                <div class="card-info">
+                    <h3>Ice Blue Jeans</h3>
+                    <p class="price">₹2599</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://thefoomer.in/cdn/shop/files/jpeg-optimizer_PATP0911_83dc2bbc-47b4-4f3a-a8a1-1554275db470.jpg?v=1705725249">
+                <div class="card-info">
+                    <h3></h3>
+                    <p class="price">₹3000</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="kids">
+        <h1>KIDS COLLECTION</h1>
+        <div class="cards">
+            <div class="card">
+                <img src="https://ekantastudio.com/cdn/shop/products/1.4.jpg?v=1747396246">
+                <div class="card-info">
+                    <h3>Traditional Wear</h3>
+                    <p class="price">₹5000</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQJX09t8Ig_YHv3Oi4vWey8q4kYL7Cd9NCsQ&s">
+                <div class="card-info">
+                    <h3>Traditional Wear</h3>
+                    <p class="price">₹3000</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://keevaaexports.b-cdn.net/images/product/2026/01/ynf-cotton-rin235-varni-kids-wear-wholesale-kids-top-pant-kids-co-ord-set-kids-indo-western-wear-manufacturer-2026-01-01_12_44_34.jpeg">
+                <div class="card-info">
+                    <h3>Western Wear</h3>
+                    <p class="price">₹2500</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://www.fayonkids.com/cdn/shop/files/manufactured-by-fayon-kids-noida-u-p-green-waist-coat-with-pant-and-shirt-for-boys-40946018517248.jpg?v=1756713951&width=533">
+                <div class="card-info">
+                    <h3>Weatern Wear</h3>
+                    <p class="price">₹3500</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://brownliving.in/cdn/shop/files/sustainable-cosmic-cuddles-unisex-kids-cotton-night-suit-collar-pajama-set-by-tots-n-weaves-at-brownliving-555292.png?v=1740857521">
+                <div class="card-info">
+                    <h3>Night Wear</h3>
+                    <p class="price">₹2000</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img
+                    src="https://assets.myntassets.com/w_200,q_50,,dpr_3,fl_progressive,f_webp/assets/images/2026/APRIL/23/Cy1dV8eo_4ed8906032b94413bd4c7c574c5bdd59.jpg">
+                <div class="card-info">
+                    <h3>footwear</h3>
+                    <p class="price">₹3000</p>
+                    <div class="card-buttons">
+                        <button class="wishlist-btn">♡</button>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h1>N&R</h1>
+                <p>Fashion for Every Mood & Every Moment.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#">Women</a>
+                <a href="#">Men</a>
+                <a href="#">Kids</a>
+                <a href="#">Beauty</a>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Service</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Track Order</a>
+                <a href="#">Return Policy</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 N&R Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
